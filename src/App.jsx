@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SearchBar from './components/SearchBar';
 
 const produits = [
     { id: 1, nom: "Ordinateur", prix: 200000, categorie: "Informatique", image: null },
