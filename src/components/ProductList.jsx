@@ -1,18 +1,32 @@
+
 import ProduitItem from "./ProduitItem"
 
 function ProductList({ produits }) {
-    return <div>
-        <div>
-            {produits.length === 0 ? <p>Aucun produit trouvé</p> :
-                <ul>
+    return (
+        <section>
+            <div className="products-heading">
+                <h2>Notre catalogue</h2>
+                <span className="products-count">
+                    {produits.length} produits
+                </span>
+            </div>
+
+            {produits.length === 0 ? (
+                <p className="empty-message">
+                    Aucun produit trouvé. Essayez une autre recherche.
+                </p>
+            ) : (
+                <div className="products-grid">
                     {produits.map(produit => (
-                        <ProduitItem produit={produit} key={produit.id}/>
+                        <ProduitItem
+                            produit={produit}
+                            key={produit.id}
+                        />
                     ))}
-                </ul>
-            }
-        </div>
-        <p>Nombre de produit: {produits.length}</p>
-    </div>
+                </div>
+            )}
+        </section>
+    )
 }
 
 export default ProductList
