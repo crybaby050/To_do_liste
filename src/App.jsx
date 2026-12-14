@@ -22,6 +22,21 @@ const categories = [
 function App() {
   const [search, setSearch] = useState("")
   const [categorie, setCategorie] = useState("")
+
+  function reinitialiser(){
+    setSearch("")
+    setCategorie("")
+  }
+
+  function filtre(search, categorie){
+    return produits.filter(produit => 
+      produit.nom.toLowerCase().includes(search.toLowerCase() 
+    )
+    && 
+    produit.categorie === categorie
+    )
+  }
+
   return <>
 
   </>
