@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import SearchBar from './components/SearchBar';
 import ProductList from './components/ProductList';
-import ProduitItem from './components/ProduitItem';
 import CategoryFilter from './components/CategoryFilter';
 
 const produits = [
