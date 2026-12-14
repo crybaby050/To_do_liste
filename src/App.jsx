@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SearchBar from './components/SearchBar';
 import ProductList from './components/ProductList';
 import ProduitItem from './components/ProduitItem';
+import CategoryFilter from './components/CategoryFilter';
 
 const produits = [
     { id: 1, nom: "Ordinateur", prix: 200000, categorie: "Informatique", image: null },
@@ -43,7 +44,14 @@ function App() {
   const products = filtre(search, categorie)
 
   return <>
-
+    <SearchBar search={search} onChange={setSearch}/>
+    <CategoryFilter 
+      categories={categories} 
+      categorie={categorie} 
+      onChange={setCategorie} 
+    />
+    <button onClick={reinitialiser}>Reinitialiser</button>
+    <ProductList produits={products} />
   </>
 }
 
