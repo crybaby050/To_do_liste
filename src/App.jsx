@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import ProductList from './components/ProductList';
 import CategoryFilter from './components/CategoryFilter';
 
-const produits = [
+const produitsInitiaux = [
   { id: 1, nom: "Ordinateur", prix: 200000, categorie: "Informatique", image: "/images/ordinateur.jpg" },
   { id: 2, nom: "Casque Bluetooth", prix: 25000, categorie: "Accessoires", image: "/images/casque-bluetooth.jpg" },
   { id: 3, nom: "Smartphone Android", prix: 120000, categorie: "Téléphonie", image: "/images/smartphone-android.jpg" },
@@ -26,6 +26,15 @@ const categories = [
 function App() {
   const [search, setSearch] = useState("")
   const [categorie, setCategorie] = useState("")
+  const [produits, setProduits] = useState(() => {
+    const donnees = localStorage.getItem("produits")
+
+    if(donnees !== null){
+      return JSON.parse(donnees)
+    }else{
+      return produitsInitiaux
+    }
+  })
 
   function reinitialiser() {
     setSearch("")
@@ -41,7 +50,7 @@ function App() {
     )
   }
 
-  const products = filtre(search, categorie)
+  const produitsFiltres = filtre(search, categorie)
 
 
   return (
@@ -76,7 +85,7 @@ function App() {
           </button>
         </div>
 
-        <ProductList produits={products} />
+        <ProductList produits={produitsFiltres} />
 
       </main>
 
