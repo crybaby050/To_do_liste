@@ -33,7 +33,7 @@ function App() {
       produit.nom.toLowerCase().includes(search.toLowerCase() 
     )
     && 
-    produit.categorie === categorie
+    (produit.categorie === categorie || categorie === "")
     )
   }
 
