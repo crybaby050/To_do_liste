@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import SearchBar from './components/SearchBar';
+import ProductList from './components/ProductList';
+import ProduitItem from './components/ProduitItem';
 
 const produits = [
     { id: 1, nom: "Ordinateur", prix: 200000, categorie: "Informatique", image: null },
