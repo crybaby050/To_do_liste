@@ -37,6 +37,8 @@ function App() {
     )
   }
 
+  const products = filtre(search, categorie)
+
   return <>
 
   </>
